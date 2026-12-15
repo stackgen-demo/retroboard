@@ -17,18 +17,16 @@ const Navbar = ({
     setTimeout(() => setCopySuccess(false), 3000); // Change back after 3 seconds
   };
 
-  const redirectToGithubRepo = () => {
-    if (!window) return;
-    window.open("https://github.com/appcd-demo/retroboard", "_blank");
-  };
-
-  const GithubButton = () => (
-    <button
+  const GithubLink = () => (
+    <a
       className="opacity-90 hover:opacity-100 cursor-pointer"
-      onClick={() => redirectToGithubRepo()}
+      href="https://github.com/stackgen-demo/retroboard"
+      aria-label="View Retroboard source on GitHub"
+      target="_blank"
+      rel="noopener noreferrer"
     >
-      <img src="/github.png" alt="Github logo" className="w-6 h-6" />
-    </button>
+      <img src="/github.png" alt="" className="w-6 h-6" />
+    </a>
   );
 
   return type === NavbarTypes.AUTH ? (
@@ -39,7 +37,7 @@ const Navbar = ({
           boards
         </h2>
       </div>
-      <GithubButton />
+      <GithubLink />
     </header>
   ) : (
     <header className="flex justify-between">
@@ -76,7 +74,7 @@ const Navbar = ({
           label={"✉️ summary"}
           onClick={onSendEmailButtonClick}
         />
-        <GithubButton />
+        <GithubLink />
       </div>
     </header>
   );
